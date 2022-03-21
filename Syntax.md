@@ -1,6 +1,6 @@
 ### Picture Elements
 
-_Every element you can design your image with and their accepted variables_
+_Every element you can design your image with and their accepted standard variables_
 
 <br>
 
@@ -78,7 +78,7 @@ _Every element you can design your image with and their accepted variables_
 
 <br>
 
-### Variables
+### Standard Variables
 
 _Values to change the appearance of a picture element_
 
@@ -104,6 +104,12 @@ _Values to change the appearance of a picture element_
 
 `emoji='emoji'`
 
+`align_x='align'`
+> _**align:**_ center, right, left
+
+`align_y='align'`
+> _**align:**_ center, top, bottom
+
 `max_size=(width, height)` _bounding box of text element_
 
 `font_size=integer`
@@ -121,7 +127,45 @@ _Values to change the appearance of a picture element_
 
 <br>
 
-Additionally you can use python variables to import 
+### Custom Variables
+
+Additionally you can create custom variables to use data from external sources inside your image. Every value of a standard variable can be replaced by a custom variable of the correct data type (string=string, int=int, etc.). The new custom variable can then be used in python outside of the Imagestack syntax.
+
+`Variable('variable-name')`
+> create custom variable
+
+`Variable('variable-name').formatted('your text {} your text')`
+> format variable content
+
+`EqualityVariable(Variable('variable-name'), 'condition', 'output', 'else'),`
+> if condition with custom variable
+
+<br>
+
+**Example**
+
+    rank = 24
+
+```python
+TextLayer(
+        text=Variable('rank'),
+        )
+```
+> Text will say
+
+    24
+
+You can also format the imported data
+
+```python
+TextLayer(
+        text=Variable('rank').formatted('#{}'),
+        )
+```
+
+> Text will say
+
+    #24
 
 <br>
 
@@ -129,3 +173,124 @@ Additionally you can use python variables to import
 
 <br>
 
+### Demo Code
+
+```python
+ImageStack([
+    RectangleLayer(
+        pos=(0, 0),
+        line_width=-1,
+        size=(600, 150),
+        radius=20,
+        color=(48, 50, 55),
+    ),
+
+    WebImageLayer(
+        pos=(15, 15),
+        resize=(120, 120),
+        url='https://bot.to/wp-content/uploads/2020/09/public-bump_5f722c0ee51a4.png'
+    ),
+
+    RectangleLayer(
+        pos=(15, 15),
+        size=(120, 120),
+        color=(48, 50, 55),
+        radius=-60,
+    ),
+
+    # Emoji
+    EmojiLayer(
+        pos=(147, 15),
+        resize=(40, 40),
+        emoji='🔥'
+    ),
+
+    # Progressbar BG
+    ProgressLayer(
+        pos=(150, 115),
+        percentage=1,
+        line_width=-1,
+        direction='x',
+        size=(430, 20),
+        radius=10,
+        color=(87, 87, 87)
+    ),
+
+    # Progressbar
+    ProgressLayer(
+        pos=(150, 115),
+        percentage=0.5,
+        line_width=-1,
+        direction='x',
+        size=(430, 20),
+        radius=10,
+        color=LinearGradientColor((241, 110, 24),
+                                  (255, 222, 7),
+                                  1)
+    ),
+
+    # Username
+    TextLayer(
+        pos=(200, 39),
+        align_y='center',
+        font='regular',
+        font_size=35,
+        text='Username',
+        color=Variable('color'),
+        max_size=(280, 35)
+    ),
+
+    # Lvl.
+    TextLayer(
+        pos=(150, 92),
+        font='regular',
+        font_size=22,
+        text='Lvl.',
+        color=(103, 103, 103),
+        max_size=(30, 22)
+    ),
+
+    # Lvl-value
+    TextLayer(
+        pos=(188, 87),
+        font='regular',
+        font_size=28,
+        text=Variable('lvl'),
+        color=(255, 255, 255),
+        max_size=(100, 28)
+    ),
+
+    # Rank
+    TextLayer(
+        pos=(578, 24),
+        align_x='right',
+        font='bold',
+        font_size=35,
+        text=Variable('rank').formatted('#{}'),
+        color=Variable('color'),
+        max_size=(90, 30)
+    ),
+
+    # Xp Multiplier
+    TextLayer(
+        pos=(580, 72),
+        align_x='right',
+        font='regular',
+        font_size=20,
+        text=EqualityVariable('xp_multiplier', 1, '', Variable('xp_multiplier').formatted('{:.2f}x')),
+        color=EqualityVariable('xp_multiplier', 1, (0, 0, 0), (47, 172, 102),
+                               EqualityVariable('xp_multiplier', 0, (255, 128, 0), (255, 128, 0), (220, 20, 60))),
+        max_size=(150, 20),
+    ),
+
+    TextLayer(
+        pos=(580, 95),
+        align_x='right',
+        font='regular',
+        font_size=18,
+        text=FormattedVariables(['xp', 'max_xp'], '{} / {} XP'),
+        color=(170, 170, 170),
+        max_size=(280, 18)
+    )
+])
+```
