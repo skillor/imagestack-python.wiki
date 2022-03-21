@@ -84,7 +84,7 @@ _Values to change the appearance of a picture element_
 
 <br>
 
-`pos=(x-coordinate, y-coordinate)`
+`pos=(x, y)`
 
 `size=(width, height)` _for generated elements (Text, Boxes, etc.)_
 
