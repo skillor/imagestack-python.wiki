@@ -127,9 +127,15 @@ _Values to change the appearance of a picture element_
 
 <br>
 
+***
+
+<br>
+
 ### Custom Variables
 
-Additionally you can create custom variables to use data from external sources inside your image. Every value of a standard variable can be replaced by a custom variable of the correct data type (string=string, int=int, etc.). The new custom variable can then be used in python outside of the Imagestack syntax.
+_Additionally you can create custom variables to use data from external sources inside your image. Every value of a [standard variable](https://github.com/skillor/imagestack-python/wiki/Syntax#standard-variables) can be replaced by a [custom variable](https://github.com/skillor/imagestack-python/wiki/Syntax#custom-variables) of the correct data type (string=string, int=int, etc.). The new custom variable can then be used in python outside of the Imagestack syntax._
+
+<br>
 
 `Variable('variable-name')`
 > create custom variable
@@ -155,7 +161,7 @@ TextLayer(
 
     24
 
-You can also format the imported data
+**You can also format the imported data**
 
 ```python
 TextLayer(
@@ -167,13 +173,41 @@ TextLayer(
 
     #24
 
+```python
+TextLayer(
+        text=Variable('rank').formatted('{:.2f}x'),
+        )
+```
+
+> Text will say
+
+    24.00x
+
+**Or use an if condition to show the text**
+
+```python
+TextLayer(
+        text=EqualityVariable(Variable('rank'), 0, '', Variable('rank')),
+        )
+```
+
+> Text will not show when rank=0
+
 <br>
 
 ***
 
 <br>
 
-### Demo Code
+### Full Example
+
+_Get an insight on how a complete image is designed_
+
+**Result**
+
+![image](https://user-images.githubusercontent.com/83352171/159276068-bd7b2abd-c3db-45ad-9754-89142128a9a9.png)
+
+**Code**
 
 ```python
 ImageStack([
