@@ -1,4 +1,4 @@
-### Welcome to the Imagestack wiki!
+### Introduction
 
 <br>
 
