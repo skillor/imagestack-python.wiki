@@ -4,13 +4,13 @@ _Values to change the appearance of a picture element_
 
 <br>
 
-* **Position**
+* #### Position
 
     `pos=(x-coordinate, y-coordinate)`
 
 <br>
 
-* **Size**
+* #### Size
 
     `size=(width, height)` _for generated elements (Text, Boxes, etc.)_
 
@@ -18,7 +18,7 @@ _Values to change the appearance of a picture element_
 
 <br>
 
-* **Color**
+* #### Color
 
     `color=(r, g, b)` for single rgb-color
 
@@ -27,32 +27,32 @@ _Values to change the appearance of a picture element_
 
 <br>
 
-* **Border-Radius**
+* #### Border-Radius
 
     `radius=(value)`
 
 <br>
 
-* **Stroke & Fill**
+* #### Stroke & Fill
 
     `line_width=(value)`
     > _**value:**_ -1 = color will fill element / > 0 = no fill and stroke with corresponding width
 
 <br>
 
-* **Image**
+* #### Image
 
     `url='image-url'`
 
 <br>
 
-* **Emoji**
+* #### Emoji
 
     `emoji='emoji'`
 
 <br>
 
-* **Text**
+* #### Text
 
     `max_size=(width, height)` _bounding box of text element_
 
@@ -65,7 +65,7 @@ _Values to change the appearance of a picture element_
 
 <br>
 
-* **Progress-Bar**
+* #### Progress-Bar
 
     `direction='orientation'`
     > _**orientation:**_ x = horizontal / y = vertical
@@ -85,7 +85,7 @@ _Every element you can design your image with and their accepted variables_
 
 <br>
 
-* **RectangleLayer**
+* #### RectangleLayer
 
   > pos
 
@@ -99,7 +99,7 @@ _Every element you can design your image with and their accepted variables_
 
 <br>
 
-* **WebImageLayer**
+* #### WebImageLayer
 
   > pos
 
@@ -109,7 +109,7 @@ _Every element you can design your image with and their accepted variables_
 
 <br>
 
-* **EmojiLayer**
+* #### EmojiLayer
 
   > pos
 
@@ -119,7 +119,7 @@ _Every element you can design your image with and their accepted variables_
 
 <br>
 
-* **TextLayer**
+* #### TextLayer
 
   > pos
 
@@ -137,7 +137,7 @@ _Every element you can design your image with and their accepted variables_
 
 <br>
 
-* **ProgressLayer**
+* #### ProgressLayer
 
   > pos
 
