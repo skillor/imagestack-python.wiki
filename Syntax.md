@@ -4,74 +4,40 @@ _Values to change the appearance of a picture element_
 
 <br>
 
-* #### Position
+`pos=(x-coordinate, y-coordinate)`
 
-    `pos=(x-coordinate, y-coordinate)`
+`size=(width, height)` _for generated elements (Text, Boxes, etc.)_
 
-<br>
+`resize=(width, height)` _for imported elements (Emojis, Images, etc.)_
 
-* #### Size
+`color=(r, g, b)` _for single rgb-color_
 
-    `size=(width, height)` _for generated elements (Text, Boxes, etc.)_
+`color=LinearGradientColor((r1, g1, b1),(r2, g2, b2),gradient-orientation)` _for gradient_
+> _**gradient-orientation:**_ 1 = left to right / 0 = top to bottom
 
-    `resize=(width, height)` _for imported elements (Emojis, Images, etc.)_
+`radius=(value)`
 
-<br>
+`line_width=(value)`
+> _**value:**_ -1 = color will fill element / > 0 = no fill and stroke with corresponding width
 
-* #### Color
+`url='image-url'`
 
-    `color=(r, g, b)` for single rgb-color
+`emoji='emoji'`
 
-    `color=LinearGradientColor((r1, g1, b1),(r2, g2, b2),gradient-orientation)` _for gradient_
-    > _**gradient-orientation:**_ 1 = left to right / 0 = top to bottom
+`max_size=(width, height)` _bounding box of text element_
 
-<br>
+`font_size=integer`
 
-* #### Border-Radius
+`text='string'`
 
-    `radius=(value)`
+`font='font-weight'`
+> _**font-weight:**_ regular, bold, italic, etc.
 
-<br>
+`direction='orientation'`
+> _**orientation:**_ x = horizontal / y = vertical
 
-* #### Stroke & Fill
-
-    `line_width=(value)`
-    > _**value:**_ -1 = color will fill element / > 0 = no fill and stroke with corresponding width
-
-<br>
-
-* #### Image
-
-    `url='image-url'`
-
-<br>
-
-* #### Emoji
-
-    `emoji='emoji'`
-
-<br>
-
-* #### Text
-
-    `max_size=(width, height)` _bounding box of text element_
-
-    `font_size=integer`
-
-    `text='string'`
-
-    `font='font-weight'`
-    > _**font-weight:**_ regular, bold, italic, etc.
-
-<br>
-
-* #### Progress-Bar
-
-    `direction='orientation'`
-    > _**orientation:**_ x = horizontal / y = vertical
-
-    `percentage=float`
-    > _**float:**_ value between 0 (0%) and 1 (100%) 
+`percentage=float`
+> _**float:**_ value between 0 (0%) and 1 (100%) 
 
 <br>
 
