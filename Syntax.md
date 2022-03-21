@@ -143,8 +143,11 @@ _Additionally you can create custom variables to use data from external sources 
 `Variable('variable-name').formatted('your text {} your text')`
 > format variable content
 
-`EqualityVariable(Variable('variable-name'), 'condition', 'output', 'else'),`
+`EqualityVariable(Variable('variable-name'), 'compare_value', 'if_equal', 'if_unequal')`
 > if condition with custom variable
+
+`EqualityVariable(Variable('variable-name'), 'compare_value', 'if_equals', 'if_greater', 'if_smaller')`
+> comparison with smaller and greater
 
 <br>
 
